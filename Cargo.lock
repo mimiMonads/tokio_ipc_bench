@@ -92,8 +92,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "knitting-vs-tokio-bench"
-version = "0.0.1"
+name = "knitting-bench"
+version = "0.1.0"
 dependencies = [
  "futures",
  "tokio",

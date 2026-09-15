@@ -1,30 +1,35 @@
 {
+  "name": "knitting-bench",
+  "private": true,
+  "type": "module",
+  "description": "Benchmarks for knitting, against tokio and platform postMessage baselines.",
   "scripts": {
-    "bench:all": "node scripts/bench_all.mjs",
-    "bench:all:csv": "node scripts/bench_all.mjs --csv",
-    "bench:bun": "bun run src/main.ts",
-    "bench:bun:csv": "bun run src/main.ts --csv",
-    "bench:deno": "deno run -A src/main.ts",
-    "bench:deno:csv": "deno run -A src/main.ts --csv",
-    "bench:node": "node src/main.ts",
-    "bench:node:csv": "node src/main.ts --csv",
-    "bench:report": ".venv/bin/python graphs/report.py",
-    "bench:resources:quick": "node scripts/bench_resources_quick.mjs",
-    "bench:rust": "cargo run --release --quiet",
-    "bench:rust:csv": "cargo run --release --quiet -- --csv"
+    "bench": "node scripts/bench.mjs",
+    "bench:all": "node scripts/bench.mjs all",
+    "bench:latency": "node scripts/bench.mjs latency",
+    "bench:types": "node scripts/bench.mjs types",
+    "bench:batching": "node scripts/bench.mjs batching",
+    "bench:transports": "node scripts/bench.mjs transports",
+    "bench:steal": "node scripts/bench.mjs steal",
+    "bench:doorbell": "node scripts/bench.mjs doorbell",
+    "bench:shared-bytes": "node scripts/bench.mjs shared-bytes",
+    "bench:scale": "node scripts/bench.mjs scale",
+    "compare": "node scripts/compare.mjs",
+    "latency:node": "node src/suites/latency.ts",
+    "latency:deno": "deno run -A src/suites/latency.ts",
+    "latency:bun": "bun run src/suites/latency.ts",
+    "latency:tokio": "cargo run --release --quiet --bin tokio-latency -- --csv",
+    "scale:tokio": "cargo run --release --quiet --bin tokio-scale --",
+    "postmessage:node": "node src/baselines/postmessage.ts",
+    "postmessage:deno": "deno run -A src/baselines/postmessage.ts",
+    "postmessage:bun": "bun run src/baselines/postmessage.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@vixeny/knitting": "npm:@jsr/vixeny__knitting@0.1.37",
-    "knitting": "^0.1.51"
+    "knitting": "^0.1.70"
   },
-  "name": "knitting-vs-tokio-bench",
-  "module": "src/main.ts",
-  "type": "module",
-  "private": true,
   "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
+    "@types/bun": "latest",
     "typescript": "^5"
   }
 }

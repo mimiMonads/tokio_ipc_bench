@@ -1,10 +1,24 @@
 [package]
-name = "knitting-vs-tokio-bench"
-version = "0.0.1"
+name = "knitting-bench"
+version = "0.1.0"
 edition = "2021"
+publish = false
+autobins = false
+
+# Baselines only. The knitting suites live in src/; these two binaries run the
+# same workloads over tokio so the numbers sit in the same tables.
+[[bin]]
+name = "tokio-latency"
+path = "rust/latency.rs"
+
+[[bin]]
+name = "tokio-scale"
+path = "rust/scale.rs"
 
 [dependencies]
 tokio = { version = "1.49", features = ["rt-multi-thread", "sync", "macros"] }
 futures = "0.3"
 
-
+[profile.release]
+debug = false
+lto = true
